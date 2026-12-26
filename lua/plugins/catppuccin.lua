@@ -1,5 +1,5 @@
 vim.pack.add({
-  { src = "https://github.com/catppuccin/nvim" },
+  { src = "https://github.com/TPCAD/catppuccin.nvim" },
 })
 
 require("catppuccin").setup({

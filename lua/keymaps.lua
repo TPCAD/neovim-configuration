@@ -1,6 +1,3 @@
-vim.g.mapleader = ";"
-vim.g.maplocalleader = "\\"
-
 ---@class vim.keymap.set.Opts
 ---@field nowait? boolean Don't wait key sequences
 ---@field silent? boolean Don't display command in cmdline
@@ -62,8 +59,17 @@ vim.keymap.set("x", "k", [[v:count ? 'k' : 'gk']], { expr = true, desc = "Move C
 vim.keymap.set("n", "<tab>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 vim.keymap.set("n", "<S-tab>", "<cmd>bprevious<cr>", { desc = "Previous Buffer" })
 vim.keymap.set("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
-vim.keymap.set("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete Buffer" })
-vim.keymap.set("n", "<leader>bo", function() Snacks.bufdelete.other() end, { desc = "Delete Other Buffer" })
+vim.keymap.set("n", "<leader>bd", function()
+  if Snacks then Snacks.bufdelete() else vim.cmd.bdelete() end
+end, { desc = "Delete Buffer" })
+vim.keymap.set("n", "<leader>bo", function()
+  if Snacks then return Snacks.bufdelete.other() end
+  local cur = vim.api.nvim_get_current_buf()
+  for _, b in ipairs(vim.api.nvim_list_bufs()) do
+    -- skip modified buf via pcall
+    if b ~= cur and vim.bo[b].buflisted then pcall(vim.api.nvim_buf_delete, b, {}) end
+  end
+end, { desc = "Delete Other Buffer" })
 vim.keymap.set("n", "<leader>bD", "<cmd>bd<cr>", { desc = "Delete Buffer and Window" })
 -- stylua: ignore end
 
@@ -94,3 +100,9 @@ vim.keymap.set({ "n", "i" }, "<esc>", "<cmd>noh<cr><esc>", { desc = "Escape and 
 vim.keymap.set("n", "<leader>rX", "<cmd>source %<cr>", { desc = "Run this lua file" })
 vim.keymap.set("n", "<leader>rx", ":.lua<cr>", { desc = "Run this line" })
 vim.keymap.set("v", "<leader>rx", ":lua<cr>", { desc = "Run selection" })
+
+-- clear multicursor
+vim.keymap.set("n", "<leader>mc", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear all multicursors" })

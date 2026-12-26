@@ -1,32 +1,40 @@
+-- ui
 require("plugins.catppuccin")
 require("plugins.mini-icons")
 require("plugins.heirline")
--- require("plugins.lualine")
 require("plugins.indent-blankline")
+require("plugins.gitsigns")
+-- require("plugins.markdown")
+
+-- function
 require("plugins.autopairs")
-require("plugins.lazydev")
+require("plugins.todo-comments")
+require("plugins.surround")
+-- require("plugins.grug-far")
+
+-- move
+require("plugins.mini-move")
+require("plugins.mini-operators")
+require("plugins.flash")
+require("plugins.spider")
+
+-- lsp
 require("plugins.mason")
-require("plugins.treesitter")
+require("plugins.lazydev")
+-- require("plugins.treesitter")
 require("plugins.completion")
 require("plugins.conform")
-require("plugins.comment")
 require("plugins.nvim-lint")
 require("plugins.nvim-dap")
--- require("plugins.trouble")
-require("plugins.gitsigns")
-require("plugins.todo-comments")
+-- require("plugins.rust")
+require("plugins.outline")
 require("plugins.nvim-tree")
 require("plugins.oil")
-require("plugins.outline")
-require("plugins.surround")
-require("plugins.grug-far")
-require("plugins.mini-operators")
-require("plugins.spider")
-require("plugins.persistence")
-require("plugins.snacks")
+
+--session
+-- require("plugins.persistence")
+
+-- other
+-- require("plugins.snacks")
 require("plugins.which-key")
-require("plugins.flash")
-require("plugins.rust")
-require("plugins.markdown")
 require("plugins.lantern")
-require("plugins.mini-move")

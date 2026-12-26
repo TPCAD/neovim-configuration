@@ -7,8 +7,8 @@ require("lint").linters_by_ft = {
   python = { "ruff" },
 }
 
+-- make linter refresh in time but not fast
 local timers = {}
-
 vim.api.nvim_create_autocmd({
   "BufEnter",
   "BufWritePost",

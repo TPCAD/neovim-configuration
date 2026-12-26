@@ -1,6 +1,5 @@
 vim.lsp.enable("asm_lsp")
 vim.lsp.enable("bashls")
--- vim.lsp.enable("basedpyright")
 vim.lsp.enable("ty")
 vim.lsp.enable("clangd")
 vim.lsp.enable("lua_ls")
@@ -31,6 +30,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
           [vim.diagnostic.severity.INFO] = "◍ ",
           [vim.diagnostic.severity.HINT] = "◍ ",
         },
+      },
+      -- auto open float diagnostic when jump to it
+      jump = {
+        on_jump = function(_, bufnr)
+          vim.diagnostic.open_float {
+            bufnr = bufnr,
+            scope = 'cursor',
+            focus = false,
+          }
+        end,
       },
     })
     -- open float diagnostic
@@ -75,55 +84,60 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- enable inlay hints if possible
     if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
       map("n", "<leader>th", function()
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
+        local enabled = not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf })
+        vim.lsp.inlay_hint.enable(enabled)
+        vim.notify("LSP: Inlay Hints " .. (enabled and "Enabled" or "Diabled"), vim.log.levels.INFO)
       end, "Toggle Inlay Hints")
     end
 
     -- lsp keymaps
-    -- local trouble = require("trouble")
-
     map("n", "<leader>cl", "<cmd>checkhealth vim.lsp<cr>", "Lsp Info")
 
     map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
     map({ "n", "v" }, "gra", vim.lsp.buf.code_action, "Code Action")
 
-    map("n", "gri", function()
-      Snacks.picker.lsp_implementations()
-      -- trouble.toggle("lsp_implementations")
-    end, "Goto Implementation")
-
     map("n", "<leader>cr", vim.lsp.buf.rename, "Rename")
     map("n", "grn", vim.lsp.buf.rename, "Rename")
 
-    map("n", "grr", function()
-      Snacks.picker.lsp_references()
-      -- trouble.toggle("lsp_references")
-    end, "Goto References")
+    if Snacks then
+      map("n", "gri", function()
+        Snacks.picker.lsp_implementations()
+        -- trouble.toggle("lsp_implementations")
+      end, "Goto Implementation")
 
-    map("n", "grt", function()
-      -- trouble.toggle("lsp_type_definitions")
-      Snacks.picker.lsp_type_definitions()
-    end, "Goto Type Definition")
+      map("n", "grr", function()
+        Snacks.picker.lsp_references()
+        -- trouble.toggle("lsp_references")
+      end, "Goto References")
 
-    map("n", "gd", function()
-      -- trouble.toggle("lsp_definitions")
-      Snacks.picker.lsp_definitions()
-    end, "Goto Definition")
+      map("n", "grt", function()
+        -- trouble.toggle("lsp_type_definitions")
+        Snacks.picker.lsp_type_definitions()
+      end, "Goto Type Definition")
 
-    map("n", "gD", function()
-      -- trouble.toggle("lsp_declarations")
-      Snacks.picker.lsp_declarations()
-    end, "Goto Declaration")
+      map("n", "gd", function()
+        -- trouble.toggle("lsp_definitions")
+        Snacks.picker.lsp_definitions()
+      end, "Goto Definition")
+
+      map("n", "gD", function()
+        -- trouble.toggle("lsp_declarations")
+        Snacks.picker.lsp_declarations()
+      end, "Goto Declaration")
+
+      -- word
+      -- stylua: ignore start
+      map("n", "]]", function() Snacks.words.jump(vim.v.count1) end, "Next References")
+      map("n", "[[", function() Snacks.words.jump(-vim.v.count1) end, "Prev References")
+      -- stylua: ignore end
+
+      map("n", "gO", Snacks.picker.lsp_symbols, "LSP: Symbols")
+
+    end
 
     map("n", "K", vim.lsp.buf.hover, "Hover")
     map("n", "gK", vim.lsp.buf.signature_help, "Signature Help")
 
-    map("n", "gO", Snacks.picker.lsp_symbols, "LSP: Symbols")
-    -- word
-    -- stylua: ignore start
-    map("n", "]]", function() Snacks.words.jump(vim.v.count1) end, "Next References")
-    map("n", "[[", function() Snacks.words.jump(-vim.v.count1) end, "Prev References")
-    -- stylua: ignore start
     -- workspace
     map("n", "<leader>cwa", vim.lsp.buf.add_workspace_folder, "Add Workspace Folder")
     map("n", "<leader>cwr", vim.lsp.buf.remove_workspace_folder, "Remove Workspace Folder")

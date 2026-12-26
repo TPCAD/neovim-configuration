@@ -1,18 +1,25 @@
-local utils = require("utils")
+vim.loader.enable() -- cache lua module to load neovim fastly
 
--- Searching system clipboard would cost a lot of time, especially in WSL.
--- Specify clipboard to speed up the startup time.
-vim.g.clipboard = utils.clipboard
+vim.g.mapleader = ";"
+vim.g.maplocalleader = "\\"
+
+vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
+
+-- local utils = require("utils")
+--
+-- -- Searching system clipboard would cost a lot of time, especially in WSL.
+-- -- Specify clipboard to speed up the startup time.
+-- vim.g.clipboard = utils.clipboard
 
 if not vim.g.vscode then
-  require("autocmd")
   require("options")
-  require("folding")
+  require("autocmd")
   require("keymaps")
-  require("lsp")
+  require("folding")
   require("plugins")
-  require("dioptra.terminal")
-  require("dioptra.ensure_installed")
+  require("lsp")
+--   require("dioptra.terminal")
+--   require("dioptra.ensure_installed")
 else
   require("vscodeonly")
 end

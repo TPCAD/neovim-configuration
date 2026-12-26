@@ -1,45 +1,43 @@
-vim.loader.enable() -- cache lua module to load neovim fastly
+vim.o.number = true -- line number
+vim.o.relativenumber = true -- relative line number
 
--- global options
+vim.o.confirm = true -- asking instead raise error(like `:q`)
 
-vim.opt.mouse = "a" -- enable mouse support in all mode
+vim.o.cursorline = true -- highlight current line
 
-vim.opt.clipboard = "unnamedplus" -- sync with system clipboard
+-- vim.o.scrolloff = 10
 
-vim.opt.exrc = true -- enable local vim config file
+vim.o.mouse = "a" -- enable mouse support in all mode
 
-vim.opt.termguicolors = true -- enable terminal color
+vim.o.breakindent = true -- indent for wrapped line
 
-vim.opt.winborder = "rounded" -- rounded border for floating window
+vim.o.showmode = false -- don't show mode in cmdline
 
-vim.opt.laststatus = 3 -- only one status
+vim.o.laststatus = 3 -- only one status
 
-vim.opt.showmode = false -- don't show mode in cmdline
+vim.o.signcolumn = "yes" -- keep signcolumns on
 
-vim.opt.ignorecase = true -- case-insensitive while searching
-vim.opt.smartcase = true -- unless one or more capital letters
-
-vim.opt.timeout = false -- decrease mapped sequence wait time
-vim.opt.timeoutlen = 300
+vim.o.ignorecase = true -- case-insensitive while searching
+vim.o.smartcase = true -- unless one or more capital letters
 
 -- write swap file to disk if no operations after `updatetime` milliseconds
 -- Also used for 'CursorHold' autocommand event
-vim.opt.updatetime = 250
+vim.o.updatetime = 250
+
+vim.o.timeout = false -- decrease mapped sequence wait time
+vim.o.timeoutlen = 300
 
 -- display whitespace character
-vim.opt.list = true
+vim.o.list = true
 vim.opt.listchars:append("space:⋅")
-
--- window-local options
-
-vim.opt.number = true -- line number
-vim.opt.relativenumber = true -- relative line number
 
 -- vim.opt.colorcolumn = "80" -- highlight 80th column
 
-vim.opt.breakindent = true -- indent for wrapped line
+vim.o.exrc = true -- enable local vim config file
 
--- buffer-local options
+vim.o.termguicolors = true -- enable terminal color
+
+vim.o.winborder = "rounded" -- rounded border for floating window
 
 -- indent
 vim.opt.expandtab = true -- use space when <Tab> is inserted
@@ -47,8 +45,6 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.smartindent = true
-
--- others
 
 -- disable netrw
 vim.g.loaded_netrw = 1

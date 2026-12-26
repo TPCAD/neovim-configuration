@@ -1,12 +1,17 @@
-vim.o.foldcolumn = "0" -- '0' is not bad
-vim.o.foldlevel = 99 -- Using ufo provider need a large value, feel free to decrease the value
-vim.o.foldlevelstart = 99
 vim.o.foldenable = true
+vim.o.foldcolumn = "0" -- don't show fold sign on signcolumn
+vim.o.foldlevel = 99 -- make it large to disable fold while entering new buf
+vim.o.foldnestmax = 4 -- max nested fold level
 vim.o.foldmethod = "expr"
 vim.o.fillchars = [[eob: ,fold: ,foldopen:,foldsep: ,foldclose:]]
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 -- Source: https://www.reddit.com/r/neovim/comments/1fzn1zt/custom_fold_text_function_with_treesitter_syntax/
+---Append `start_text` to `result` as syntax-highlighted foldtext chunks.
+---Uses LSP semantic tokens first, falling back to TreeSitter captures.
+---@param result table[] Foldtext chunks (`{ text, hl }`) to append to
+---@param start_text string Text of the folded line's start (with tabs expanded)
+---@param lnum integer 0-indexed line number for highlight queries
 local function fold_virt_text(result, start_text, lnum)
   local text = ""
   local hl
@@ -55,5 +60,4 @@ function _G.custom_foldtext()
   return result
 end
 
-vim.opt.foldtext = "v:lua.custom_foldtext()"
--- vim.keymap.set("n", "<CR>", "za", { desc = "Toggle fold under cursor" })
+vim.o.foldtext = "v:lua.custom_foldtext()" -- text to show on folded line
