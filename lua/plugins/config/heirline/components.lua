@@ -322,8 +322,9 @@ M.FileIcon = {
     if bt and bt == "terminal" then
       icon = ""
     end
+
     self.icon = icon
-    self.icon_color = string.format("#%06x", vim.api.nvim_get_hl(0, { name = hl })["fg"])
+    self.icon_color = string.format("#%06x", vim.api.nvim_get_hl(0, { name = hl, link = false }).fg or 0xffffff)
   end,
   provider = function(self)
     return self.icon and (self.icon .. " ")
@@ -339,7 +340,7 @@ M.FileName = {
     local filename = self.filename
     local extension = vim.fn.fnamemodify(filename, ":e")
     local _, hl, _ = MiniIcons.get("file", "file." .. extension)
-    self.icon_color = string.format("#%06x", vim.api.nvim_get_hl(0, { name = hl })["fg"])
+    self.icon_color = string.format("#%06x", vim.api.nvim_get_hl(0, { name = hl, link = false }).fg or 0xffffff)
   end,
   provider = function(self)
     -- self.filename will be defined later, just keep looking at the example!
