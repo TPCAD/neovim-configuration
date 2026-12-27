@@ -60,7 +60,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local diagnostic_goto = function(next, severity)
       severity = severity and vim.diagnostic.severity[severity] or nil
       return function()
-        vim.diagnostic.jump({ count = next, severity = severity, float = true })
+        vim.diagnostic.jump({ count = next, severity = severity })
       end
     end
     -- useful mapping to diagnostic navigation
@@ -132,7 +132,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       -- stylua: ignore end
 
       map("n", "gO", Snacks.picker.lsp_symbols, "LSP: Symbols")
-
     end
 
     map("n", "K", vim.lsp.buf.hover, "Hover")
