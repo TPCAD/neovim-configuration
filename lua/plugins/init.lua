@@ -4,7 +4,7 @@ require("plugins.mini-icons")
 require("plugins.heirline")
 require("plugins.indent-blankline")
 require("plugins.gitsigns")
--- require("plugins.markdown")
+require("plugins.markdown")
 
 -- function
 require("plugins.autopairs")
@@ -21,8 +21,9 @@ require("plugins.spider")
 -- lsp
 require("plugins.mason")
 require("plugins.lazydev")
--- require("plugins.treesitter")
+require("plugins.treesitter")
 require("plugins.completion")
+require("plugins.snippet")
 require("plugins.conform")
 require("plugins.nvim-lint")
 require("plugins.nvim-dap")
@@ -32,9 +33,9 @@ require("plugins.nvim-tree")
 require("plugins.oil")
 
 --session
--- require("plugins.persistence")
+require("plugins.persistence")
 
 -- other
--- require("plugins.snacks")
+require("plugins.snacks")
 require("plugins.which-key")
 require("plugins.lantern")

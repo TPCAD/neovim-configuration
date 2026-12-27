@@ -1,26 +1,5 @@
--- return {
---   "MeanderingProgrammer/render-markdown.nvim",
---   dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" }, -- if you prefer nvim-web-devicons
---   cond = not vim.g.vscode,
---   ft = { "markdown" },
---   keys = {
---     {
---       "<leader>tm",
---       mode = "n",
---       function()
---         require("render-markdown").buf_toggle()
---       end,
---       desc = "Toggle Buf Markdown Render",
---     },
---   },
---   opts = function()
---     return require("config.markdown")
---   end,
--- }
-
 vim.pack.add({
   { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
-  -- { src = "https://github.com/nvim-tree/nvim-web-devicons" },
 })
 
 local opts = {
@@ -55,8 +34,6 @@ local opts = {
 
 -- lazy load by filetypes has no effect
 require("render-markdown").setup(opts)
-
--- lz.by_filetypes("render-markdown", "SetupRenderMarkdown", "markdown", opts)
 
 vim.keymap.set("n", "<leader>tm", function()
   require("render-markdown").buf_toggle()

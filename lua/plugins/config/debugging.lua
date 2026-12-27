@@ -131,7 +131,7 @@ require("dap-view").setup({
     sections = { "watches", "scopes", "exceptions", "breakpoints", "threads", "console" },
     default_section = "scopes",
     controls = {
-      enabled = true,
+      enabled = false,
     },
   },
   windows = {
