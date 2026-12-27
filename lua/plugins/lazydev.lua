@@ -15,6 +15,7 @@ vim.api.nvim_create_autocmd("FileType", {
         { path = "snacks.nvim", words = { "Snacks" } },
         { path = "lazy.nvim", words = { "LazyVim" } },
         { path = "blink.cmp", words = { "Blink" } },
+        { path = "mini.icons", words = { "MiniIcons" } },
       },
     })
   end,
